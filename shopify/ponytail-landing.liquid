@@ -292,7 +292,7 @@
   </div>
   <div class="tono-grid tres">
     <button class="tono" data-tono="mocha" aria-pressed="false"><div class="tono-img"><img src="{{ 'pony-mocha-v4.jpg' | file_url }}" alt="Ponytail tono Mocha"></div><div class="tono-body"><h3>Mocha</h3><div class="d">Castaño mocha sofisticado, profundo y versátil.</div><div class="pr">$185</div></div></button>
-    <button class="tono" data-tono="sunset" aria-pressed="false"><div class="tono-img"><img src="{{ 'pony-sunset-v4.jpg' | file_url }}" alt="Ponytail tono Sunset Balayage"></div><div class="tono-body"><h3>Sunset Balayage</h3><div class="d">Castaño cálido beige con reflejos dorados naturales.</div><div class="pr">$185</div></div></button>
+    <button class="tono" data-tono="sunset" aria-pressed="false"><div class="tono-img"><img src="{{ 'pony-sunset-v4.jpg' | file_url }}" alt="Ponytail tono Sunset"></div><div class="tono-body"><h3>Sunset</h3><div class="d">Castaño cálido beige con reflejos dorados naturales.</div><div class="pr">$185</div></div></button>
     <button class="tono" data-tono="balayage" aria-pressed="false"><div class="tono-img"><img src="{{ 'pony-balayage-v4.jpg' | file_url }}" alt="Ponytail tono Balayage Ice"></div><div class="tono-body"><h3>Balayage Ice</h3><div class="d">Rubio frío con transición natural y luminosa.</div><div class="pr">$185</div></div></button>
   </div>
 </section>
@@ -371,7 +371,7 @@
       <div class="buy-tono">Tono <b id="buy-name">Mocha</b></div>
       <div class="sw-row">
         <button class="sw" data-tono="mocha" aria-label="Mocha"><img src="{{ 'pony-mocha-v4.jpg' | file_url }}" alt=""></button>
-        <button class="sw" data-tono="sunset" aria-label="Sunset Balayage"><img src="{{ 'pony-sunset-v4.jpg' | file_url }}" alt=""></button>
+        <button class="sw" data-tono="sunset" aria-label="Sunset"><img src="{{ 'pony-sunset-v4.jpg' | file_url }}" alt=""></button>
         <button class="sw" data-tono="balayage" aria-label="Balayage Ice"><img src="{{ 'pony-balayage-v4.jpg' | file_url }}" alt=""></button>
       </div>
       <div class="buy-pr" id="buy-pr">$185</div>
@@ -402,7 +402,7 @@
 <script>
 window.TONOS = {
   mocha:{n:'Mocha',p:'$185',img:'{{ 'pony-mocha-v4.jpg' | file_url }}',alt:'Ponytail tono Mocha'},
-  sunset:{n:'Sunset Balayage',p:'$185',img:'{{ 'pony-sunset-v4.jpg' | file_url }}',alt:'Ponytail tono Sunset Balayage'},
+  sunset:{n:'Sunset',v:'Sunset Balayage',p:'$185',img:'{{ 'pony-sunset-v4.jpg' | file_url }}',alt:'Ponytail tono Sunset'},
   balayage:{n:'Balayage Ice',p:'$185',img:'{{ 'pony-balayage-v4.jpg' | file_url }}',alt:'Ponytail tono Balayage Ice'}
 };
 window.TONO_INICIAL = 'mocha';
@@ -462,7 +462,7 @@ window.JV_VARIANTES = {
     if (bImg) { bImg.src = t.img; bImg.alt = t.alt; }
     if (bName) bName.textContent = t.n;
     if (bPr) bPr.textContent = t.p;
-    var v = vars[t.n];
+    var v = vars[t.n] || (t.v ? vars[t.v] : null);
     if (bId && v) bId.value = v.id;
     if (bBtn) {
       var ok = !!(v && v.ok);
