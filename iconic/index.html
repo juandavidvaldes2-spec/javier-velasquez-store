@@ -34,6 +34,8 @@
   .split .s-txt .met-list p{margin:0;font-size:13.5px;line-height:1.55}
 
   .galeria .gal img{object-position:center center}
+  /* Foto de Javier peinando: vertical, se muestra más alta para que no se corte */
+  .creator{height:640px;grid-template-columns:.85fr 1.15fr}
 
   .buy-pr.pc{font-size:1.7rem;font-weight:300}
   .buy-img.contain img{object-fit:cover;padding:0;object-position:center 40%}
@@ -48,6 +50,9 @@
     .hero-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
     .hero-feat{max-width:none}
     .hero-feat span{font-size:7.5px;letter-spacing:.9px}
+    .creator{height:auto;grid-template-columns:1fr}
+    .creator .c-photo{height:auto}
+    .creator .c-photo img{height:auto}
   }
 </style>
 </head>
