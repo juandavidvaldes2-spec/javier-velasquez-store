@@ -42,6 +42,8 @@
   .grp-head h2{font-weight:300;font-size:1.35rem;letter-spacing:.01em}
   .grp-head span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mute);font-weight:600}
   .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .pgrid.tres{grid-template-columns:repeat(3,1fr);gap:22px}
+  .pgrid.tres .pcard-body{padding:24px 26px 28px}
   .pcard{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:box-shadow .25s ease,transform .25s ease}
   .pcard:hover{box-shadow:0 16px 44px rgba(0,0,0,.09);transform:translateY(-4px)}
   .pcard-media{height:250px;display:flex;align-items:center;justify-content:center;padding:22px;background:#f7f7f5}
@@ -97,7 +99,7 @@
     nav{display:none}
     .hero{padding:44px 22px 34px}
     .products{padding:6px 20px 44px}
-    .pgrid{grid-template-columns:1fr;gap:22px}
+    .pgrid,.pgrid.tres{grid-template-columns:1fr;gap:22px}
     .pcard-media{height:230px}
     .pcard-media.cover{height:280px}
     .pcard-body{padding:24px 26px 28px}
@@ -121,6 +123,7 @@
       <a href="#productos">Productos</a>
       <a href="../landing-plasma-flow/preview-landing-real.html">PLASMAFLOW</a>
       <a href="../plancha-rizadora.html">Plancha Rizadora</a>
+      <a href="../iconic/index.html">ICÓNIC</a>
       <a href="#cabello">Cabello Natural</a>
       <a href="#javier">Sobre Javier</a>
     </nav>
@@ -135,7 +138,7 @@
 
 <section id="productos" class="products">
   <div class="grp-head"><h2>Herramientas</h2><span>Para tu cabello</span></div>
-  <div class="pgrid">
+  <div class="pgrid tres">
 
     <article class="pcard">
       <div class="pcard-media" style="background:#0a0a0a"><img src="../landing-plasma-flow/images/plasmaflow-card-negro.jpg" alt="PLASMAFLOW, cepillo con tecnología de plasma e infrarrojo"></div>
@@ -158,6 +161,18 @@
         <p>Ondas suaves, definidas y duraderas, con iones negativos, placas de cerámica y borde Soft Edge.</p>
         <div class="p-feats"><span>Iones negativos</span><span>Cerámica</span><span>Soft Edge</span></div>
         <a href="../plancha-rizadora.html" class="btn">Ver Plancha Rizadora <span>&rarr;</span></a>
+      </div>
+    </article>
+
+    <article class="pcard">
+      <div class="pcard-media cover"><img src="../iconic/images/iconic-en-mano.jpg" alt="La rulera ICÓNIC en la mano de una clienta con ondas amplias" style="object-position:30% 55%"></div>
+      <div class="pcard-body">
+        <div class="p-eye">Nuevo · Rulera 40 mm</div>
+        <h3>ICÓNIC</h3>
+        <div class="by">La nueva rulera de Javier Velásquez</div>
+        <p>Ondas en S amplias, elongadas y sofisticadas, con movimiento natural y puntas relajadas.</p>
+        <div class="p-feats"><span>Iónica</span><span>40 mm</span><span>Clip de precisión</span></div>
+        <a href="../iconic/index.html" class="btn">Ver ICÓNIC <span>&rarr;</span></a>
       </div>
     </article>
 
