@@ -35,6 +35,8 @@
   .split .s-txt .met-list p{margin:0;font-size:13.5px;line-height:1.55}
 
   .galeria .gal img{object-position:center center}
+  /* Javier peinando va en el Método, pedido de Marianela del 4-dic */
+  #metodo{min-height:680px}
   /* Foto de Javier peinando: vertical, se muestra más alta para que no se corte */
   .creator{height:640px;grid-template-columns:.85fr 1.15fr}
 
@@ -55,6 +57,9 @@
     .creator{height:auto;grid-template-columns:1fr}
     .creator .c-photo{height:auto}
     .creator .c-photo img{height:auto}
+    #metodo{min-height:0}
+    #metodo .s-img{height:auto}
+    #metodo .s-img img{position:static;height:auto}
   }
 </style>
 </head>
@@ -157,7 +162,7 @@
 </section>
 
 <section id="metodo" class="split rev">
-  <div class="s-img"><img src="images/iconic-libera.jpg" alt="La rulera ICÓNIC liberando el mechón en una onda en S" style="object-position:center 50%"></div>
+  <div class="s-img"><img src="images/iconic-javier.jpg" alt="Javier Velásquez peinando con la rulera ICÓNIC" style="object-position:center 10%"></div>
   <div class="s-txt">
     <span class="eye">Método ICÓNIC</span>
     <h2>Enrolla · Libera · <b>Elonga</b></h2>
