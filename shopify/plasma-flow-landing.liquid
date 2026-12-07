@@ -224,7 +224,8 @@
       <div class="pf-header-right">
         <a href="/account" class="pf-icon-btn" aria-label="Cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></a>
         <a href="/cart" class="pf-icon-btn" aria-label="Carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>{% if cart.item_count > 0 %}<span class="pf-badge">{{ cart.item_count }}</span>{% endif %}</a>
-        <a href="#comprar" class="pf-btn-buy">Comprar Ahora</a>
+        {%- assign pf_p = all_products[section.settings.product_handle] -%}
+        <a href="#comprar" class="pf-btn-buy">{% if pf_p.available %}Comprar Ahora{% else %}Agotado{% endif %}</a>
       </div>
     </div>
   </header>
@@ -349,12 +350,18 @@
       <div class="pf-cta-buy-right">
         <div class="pf-cta-price">$119.00</div>
         <div class="pf-cta-price-note">ITBMS y envío incluidos</div>
+        {%- comment -%} Si PLASMAFLOW se agota, el botón dice Agotado y no se puede presionar. 7-dic-2026 {%- endcomment -%}
+        {%- assign pf_p = all_products[section.settings.product_handle] -%}
+        {%- if pf_p.available -%}
         <form action="/cart/add" method="post" style="margin:0;padding:0;">
           <input type="hidden" name="id" value="{{ section.settings.variant_id }}">
           <input type="hidden" name="quantity" value="1">
           <input type="hidden" name="return_to" value="/checkout">
           <button type="submit" class="pf-btn-buy-white">Comprar Ahora</button>
         </form>
+        {%- else -%}
+        <button type="button" class="pf-btn-buy-white" disabled style="opacity:.5;cursor:default">Agotado</button>
+        {%- endif -%}
       </div>
     </div>
     <div class="pf-cta-trust">
