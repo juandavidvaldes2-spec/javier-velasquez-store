@@ -13,6 +13,13 @@
 {% endcomment %}
 {%- liquid
   assign img = page_image
+  comment
+    Las landings en /pages/ usan la foto del producto que se llama igual que la
+    página, así /pages/iconic sale con ICÓNIC y no con PLASMAFLOW. Agregado 7-dic-2026.
+  endcomment
+  if img == blank and template.name == 'page'
+    assign img = all_products[page.handle].featured_image
+  endif
   if img == blank
     assign img = all_products['plasma-flow'].featured_image
   endif
