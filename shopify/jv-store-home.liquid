@@ -38,6 +38,8 @@
 .jv-store .hero p{color:var(--soft);font-size:1.02rem;max-width:520px;margin:0 auto;font-weight:300}
 .jv-store .products{max-width:1200px;margin:0 auto;padding:6px 40px 60px}
 .jv-store .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.jv-store .pgrid.tres{grid-template-columns:repeat(3,1fr);gap:22px}
+.jv-store .pgrid.tres .pcard-body{padding:24px 26px 28px}
 .jv-store .pcard{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:box-shadow .25s ease,transform .25s ease}
 .jv-store .pcard:hover{box-shadow:0 16px 44px rgba(0,0,0,.09);transform:translateY(-4px)}
 .jv-store .pcard.warm{background:var(--warm-bg);border-color:var(--warm-line)}
@@ -95,7 +97,7 @@
 .jv-store .cart-pill{padding:7px 12px}
 .jv-store .hero{padding:44px 22px 34px}
 .jv-store .products{padding:6px 20px 44px}
-.jv-store .pgrid{grid-template-columns:1fr;gap:22px}
+.jv-store .pgrid,.jv-store .pgrid.tres{grid-template-columns:1fr;gap:22px}
 .jv-store .pcard-media{height:230px}
 .jv-store .pcard-media.cover{height:280px}
 .jv-store .coleccion{padding:38px 0 44px}
@@ -116,6 +118,7 @@
       <a href="#productos">Productos</a>
       <a href="{{ section.settings.plasmaflow_url }}">PLASMAFLOW</a>
       <a href="{{ section.settings.plancha_url }}">Plancha Rizadora</a>
+      <a href="{{ section.settings.iconic_url }}">ICÓNIC</a>
       <a href="#cabello">Cabello Natural</a>
       <a href="#javier">Sobre Javier</a>
     </nav>
@@ -133,7 +136,7 @@
 
 <section id="productos" class="products">
   <div class="grp-head"><h2>Herramientas</h2><span>Para tu cabello</span></div>
-  <div class="pgrid">
+  <div class="pgrid tres">
 
     <article class="pcard">
       {%- comment -%}
@@ -169,6 +172,18 @@
         <p>Ondas suaves, definidas y duraderas, con iones negativos, placas de cerámica y borde Soft Edge.</p>
         <div class="p-feats"><span>Iones negativos</span><span>Cerámica</span><span>Soft Edge</span></div>
         <a href="{{ section.settings.plancha_url }}" class="btn">Ver Plancha Rizadora <span>&rarr;</span></a>
+      </div>
+    </article>
+
+    <article class="pcard">
+      <div class="pcard-media cover"><img src="{{ 'iconic-en-mano.jpg' | file_url }}" alt="La rulera ICÓNIC en la mano de una clienta con ondas amplias" style="object-position:30% 55%"></div>
+      <div class="pcard-body">
+        <div class="p-eye">Nuevo · Rulera 40 mm</div>
+        <h3>ICÓNIC</h3>
+        <div class="by">La nueva rulera de Javier Velásquez</div>
+        <p>Ondas en S amplias, elongadas y sofisticadas, con movimiento natural y puntas relajadas.</p>
+        <div class="p-feats"><span>Iónica</span><span>40 mm</span><span>Clip de precisión</span></div>
+        <a href="{{ section.settings.iconic_url }}" class="btn">Ver ICÓNIC <span>&rarr;</span></a>
       </div>
     </article>
 
@@ -262,7 +277,8 @@
     { "type": "text", "id": "plancha_url",    "label": "Pagina Plancha Rizadora", "default": "/pages/plancha-rizadora" },
     { "type": "text", "id": "plasmaflow_url", "label": "Pagina PLASMAFLOW",     "default": "/pages/plasmaflow" },
     { "type": "text", "id": "extensiones_url", "label": "Pagina Extensiones de Cortina", "default": "/pages/extensiones-de-cortina" },
-    { "type": "text", "id": "ponytail_url",   "label": "Pagina Ponytail",       "default": "/pages/ponytail" }
+    { "type": "text", "id": "ponytail_url",   "label": "Pagina Ponytail",       "default": "/pages/ponytail" },
+    { "type": "text", "id": "iconic_url",     "label": "Pagina ICONIC",         "default": "/pages/iconic" }
   ],
   "presets": [ { "name": "Home Tienda JV", "category": "Javier Velasquez Store" } ]
 }

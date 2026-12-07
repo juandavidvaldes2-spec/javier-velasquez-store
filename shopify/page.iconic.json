@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "iconic-landing",
+      "settings": {
+        "home_url": "/",
+        "iconic_url": "/pages/iconic",
+        "product_handle": "iconic"
+      }
+    }
+  },
+  "order": ["main"]
+}
