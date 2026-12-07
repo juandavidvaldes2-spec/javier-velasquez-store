@@ -229,6 +229,12 @@
       </div>
     </div>
   </header>
+  {%- if pf_p.available == false and pf_p.metafields.custom.aviso_agotado != blank -%}
+  <div style="background:#0a0a0a;color:#fff;text-align:center;font-size:13px;line-height:1.5;padding:12px 20px;letter-spacing:.2px">
+    {{ pf_p.metafields.custom.aviso_agotado }}
+    <a href="/#productos" style="color:#fff;text-decoration:underline;margin-left:6px;white-space:nowrap">Ver las otras herramientas</a>
+  </div>
+  {%- endif -%}
 
   <section class="pf-hero pf-reveal" id="producto">
     <div class="pf-hero-content">
@@ -361,6 +367,10 @@
         </form>
         {%- else -%}
         <button type="button" class="pf-btn-buy-white" disabled style="opacity:.5;cursor:default">Agotado</button>
+        {%- if pf_p.metafields.custom.aviso_agotado != blank -%}
+        <p style="font-size:12px;line-height:1.5;margin:12px 0 0;opacity:.85">{{ pf_p.metafields.custom.aviso_agotado }}</p>
+        <a href="/#productos" style="display:inline-block;font-size:12px;text-decoration:underline;margin-top:8px;color:inherit">Ver las otras herramientas, ideales para regalo</a>
+        {%- endif -%}
         {%- endif -%}
       </div>
     </div>
